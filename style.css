@@ -1,0 +1,25 @@
+/* Made from the Markdown Visual Style Guide doc. Do not edit by hand: edit the guide. */
+html { background: #ffffff; color-scheme: light; }
+body {
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  max-width: 768px;
+  background: #ffffff;
+  color: #000000;
+  font-family: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#md {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+a, a:visited { color: #000000; text-decoration: underline; }
+a.back { text-decoration: none; }
+.toggle { cursor: pointer; }
+.mark { position: absolute; margin-left: -2ch; }
+.toggle:hover, .toggle:focus-visible { text-decoration: underline; outline: none; }
+* { border-radius: 0; }

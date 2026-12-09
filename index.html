@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Artifact</title>
+<meta name="claude:search" content="A portfolio home page shown as a raw Markdown file in a browser tab. The page reads portfolio.md and prints its source text in one monospace font, with the Markdown characters visible. Links stay as full Markdown text and are clickable. It resembles a plain .md or .txt file opened in a browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<pre id="md"></pre>
+<script>
+{
+  const out = document.getElementById('md');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Show a link as its text only, underlined, without the [ ] and the ( ).
+  const link = s => esc(s).replace(/\[([^\]\n]*)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|[^\s):]+)\)/g,
+    (m, t, u) => '<a href="' + u + '">' + t + '</a>');
+  // Outline rules:
+  // 1. The root heading (#) is never a toggle.
+  // 2. A heading of level 2 to 6 with lines under it is a node. The first ## node starts expanded.
+  //    All other ## nodes start collapsed. Nodes of level 3 to 6 start expanded.
+  //    A click on the # or the mark hides or shows the lines until the next heading of the same or a higher level.
+  // 3. A "+" or "-" at the end of a heading in the Markdown is ignored.
+  // 4. The preview shows the mark ("-" or "+") to the left of the #, outside the text column.
+  // 5. Each heading has an anchor: its text in lowercase, without punctuation, with hyphens for spaces
+  //    ("## On Portfolios" -> #on-portfolios). A repeated slug gets -1, -2 and so on.
+  //    A click on a link to an anchor opens the node of the heading and the nodes around it, closes all other nodes
+  //    and scrolls to the heading.
+  const used = {};
+  const slug = s => {
+    let b = s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').toLowerCase().trim()
+      .replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
+    let k = b, n = 0;
+    while (used[k] !== undefined) k = b + '-' + (++n);
+    used[k] = true;
+    return k;
+  };
+  const outline = t => {
+    const lines = t.split('\n');
+    const head = /^(#{1,6})(\s+)(.*?)(?:\s+[-+])?\s*$/;
+    const level = s => { const m = s.match(/^(#{1,6})\s/); return m ? m[1].length : 0; };
+    let firstH2 = true;
+    const slot = '<span class="back-slot"></span>';
+    const trim = (i, end) => { while (end > i + 1 && lines[end - 1].trim() === '') end--; return end; };
+    const render = (a, b) => {
+      let html = '';
+      for (let i = a; i < b; i++) {
+        const L = lines[i];
+        const h = L.match(head);
+        if (!h) { html += link(L) + '\n'; continue; }
+        const n = h[1].length;
+        const id = slug(h[3]);
+        const title = esc(h[3].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+        if (n === 1) { html += '<span id="' + id + '">' + esc(h[1] + h[2]) + link(h[3]) + slot + '</span>\n'; continue; }
+        let end = i + 1;
+        while (end < b && !(level(lines[end]) && level(lines[end]) <= n)) end++;
+        end = trim(i, end);
+        if (end > i + 1) {
+          const open = n > 2 || firstH2;
+          if (n === 2) firstH2 = false;
+          html += '<span class="node" id="' + id + '" data-title="' + esc(h[1]) + ' ' + title + '">'
+            + '<span class="toggle mark" aria-hidden="true">' + (open ? '-' : '+') + '</span>'
+            + '<span class="toggle" role="button" tabindex="0" aria-expanded="' + open + '">' + h[1] + '</span>'
+            + esc(h[2]) + link(h[3]) + slot + '\n'
+            + '<span class="kids"' + (open ? '' : ' hidden') + '>' + render(i + 1, end) + '</span></span>';
+          i = end - 1;
+        } else {
+          html += '<span id="' + id + '">' + esc(h[1] + h[2]) + link(h[3]) + slot + '</span>\n';
+        }
+      }
+      return html;
+    };
+    return render(0, lines.length);
+  };
+  const flip = el => {
+    const node = el.closest('.node');
+    const box = node.querySelector(':scope > .kids');
+    const open = box.hidden;
+    box.hidden = !open;
+    node.querySelector(':scope > .mark').textContent = open ? '-' : '+';
+    node.querySelector(':scope > [role=button]').setAttribute('aria-expanded', open);
+  };
+  const go = hash => {
+    let id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    const t = id && document.getElementById(id);
+    if (!t) return false;
+    // Open the target node and the nodes around it. Close all other nodes. Nodes inside the target keep their state.
+    const keep = new Set();
+    for (let el = t; el && el !== out; el = el.parentElement) if (el.classList.contains('node')) keep.add(el);
+    out.querySelectorAll('.node').forEach(nd => {
+      if (nd !== t && t.contains(nd)) return;
+      const box = nd.querySelector(':scope > .kids');
+      if (box.hidden === keep.has(nd)) flip(nd.querySelector(':scope > .mark'));
+    });
+    t.scrollIntoView({block: 'start'});
+    return t;
+  };
+  // Back: each jump saves the view (open and closed nodes, scroll position).
+  // The browser Back button or the "[Return to ## Section]" link next to the heading restores it. Forward does the jump again.
+  const nodes = () => [...out.querySelectorAll('.node')];
+  const snapshot = () => ({open: nodes().map(nd => !nd.querySelector(':scope > .kids').hidden), y: window.scrollY});
+  const restore = v => {
+    nodes().forEach((nd, i) => {
+      if (i < v.open.length && nd.querySelector(':scope > .kids').hidden === v.open[i]) flip(nd.querySelector(':scope > .mark'));
+    });
+    window.scrollTo(0, v.y);
+  };
+  const clearBack = () => out.querySelectorAll('.back-slot').forEach(s => { s.innerHTML = ''; });
+  const showBack = (t, from) => {
+    clearBack();
+    const s = t.querySelector(':scope > .back-slot');
+    if (s) s.innerHTML = ' <a href="#" class="back">[Return' + (from ? ' to ' + esc(from) : '') + ']</a>';
+  };
+  // The saved views live in memory, so the return link does not depend on the browser history.
+  const stack = [];
+  let useHistory = true, skipPop = false;
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const jump = (href, a) => {
+    const src = a.closest('.node');
+    const from = src ? src.dataset.title : '';
+    const view = snapshot();
+    const t = go(href);
+    if (!t) return false;
+    stack.push(view);
+    try {
+      history.replaceState({view}, '');
+      history.pushState({jump: t.id, from}, '', '#' + t.id);
+    } catch (e) { useHistory = false; }
+    showBack(t, from);
+    return true;
+  };
+  const back = () => {
+    const v = stack.pop();
+    if (v) restore(v);
+    clearBack();
+    if (useHistory) {
+      skipPop = true;
+      setTimeout(() => { skipPop = false; }, 500);
+      try { history.back(); } catch (e) {}
+    }
+  };
+  window.addEventListener('popstate', e => {
+    if (skipPop) { skipPop = false; return; }
+    const st = e.state;
+    if (st && st.view) { stack.pop(); restore(st.view); clearBack(); }
+    else if (st && st.jump) {
+      const view = snapshot();
+      const t = go('#' + st.jump);
+      if (t) { stack.push(view); showBack(t, st.from); }
+    }
+  });
+  out.addEventListener('click', e => {
+    if (e.target.closest('a.back')) { e.preventDefault(); back(); return; }
+    const a = e.target.closest('a[href^="#"]');
+    if (a) { if (jump(a.getAttribute('href'), a)) e.preventDefault(); return; }
+    const el = e.target.closest('.toggle'); if (el) flip(el);
+  });
+  out.addEventListener('keydown', e => {
+    const el = e.target.closest('.toggle');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(el); }
+  });
+  fetch('portfolio.md', {cache: 'no-store'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { out.innerHTML = outline(t); if (location.hash) go(location.hash); })
+    .catch(() => { out.textContent = 'portfolio.md could not load.'; });
+}
+</script>
+</body>
+</html>
