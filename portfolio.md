@@ -25,25 +25,25 @@ This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
 A small sample of my work over the years. Not just product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
 
-![Certification Detail.png](images/Certification-Detail.png)
+![Certification Detail.png](images/Certification-Detail.png?v=34818bee)
 
-![Website.png](images/Website.png)
+![Website.png](images/Website.png?v=30eba089)
 
-![Material.png](images/Material.png)
+![Material.png](images/Material.png?v=bdeef714)
 
-![Website (1).png](images/Website-1.png)
+![Website (1).png](images/Website-1.png?v=521258ad)
 
-![Gantt Chart.png](images/Gantt-Chart.png)
+![Gantt Chart.png](images/Gantt-Chart.png?v=e3e709cf)
 
-![Branding (2).png](images/Branding-2.png)
+![Branding (2).png](images/Branding-2.png?v=ca2f299d)
 
-![Bar Chart.png](images/Bar-Chart.png)
+![Bar Chart.png](images/Bar-Chart.png?v=b9e8c5eb)
 
-![Book.png](images/Book.png)
+![Book.png](images/Book.png?v=3c02fb10)
 
-![Commerce.png](images/Commerce.png)
+![Commerce.png](images/Commerce.png?v=84ed49c2)
 
-![Material (3).png](images/Material-3.png)
+![Material (3).png](images/Material-3.png?v=22c9eb23)
 
 ## Now
 
@@ -112,7 +112,7 @@ BSc Marketing & Advertising @ Technological Educational Institute of Thessalonik
 
 ### On Perception - When it's not a functionality issue #Case-Study
 
-![Table.png](images/Table.png)
+![Table.png](images/Table.png?v=7b6575a0)
 
 The campaign module.
 
@@ -142,7 +142,7 @@ A grouping concept with the right terminology was enough.
 
 And that we did.
 
-![Gantt Chart.png](images/Gantt-Chart-1.png)
+![Gantt Chart.png](images/Gantt-Chart-1.png?v=7831aeed)
 
 We first put a layer on top of the flat campaigns table and named it 'Processes' and then we presented that layer as a Gantt chart.
 
