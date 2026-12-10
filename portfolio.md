@@ -1,6 +1,6 @@
 # Nikos Foskolos
 
-> Design is one — Lella & Massimo Vignelli
+> Information Architecture is my thing.
 
 ## About
 
@@ -21,33 +21,29 @@ Contributed to projects for:
 
 This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
-## Work (Press here if you came just for the visuals)
+## Work *Press here if you came just for the visuals.*
 
-A sample of my work over the years. Not only product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
-
-![Dashboard.png](images/Dashboard.png)
-
-![Heatmap.png](images/Heatmap.png)
-
-![Gantt Chart.png](images/Gantt-Chart.png)
+A small sample of my work over the years. Not just product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
 
 ![Certification Detail.png](images/Certification-Detail.png)
 
-![Brochure (1).png](images/Brochure-1.png)
-
-![Logo.png](images/Logo.png)
-
 ![Website.png](images/Website.png)
+
+![Material.png](images/Material.png)
 
 ![Website (1).png](images/Website-1.png)
 
-![Logo (1).png](images/Logo-1.png)
+![Gantt Chart.png](images/Gantt-Chart.png)
 
-![Branding.png](images/Branding.png)
+![Branding (2).png](images/Branding-2.png)
 
-![Branding (1).png](images/Branding-1.png)
+![Bar Chart.png](images/Bar-Chart.png)
 
-![Logo (2).png](images/Logo-2.png)
+![Book.png](images/Book.png)
+
+![Commerce.png](images/Commerce.png)
+
+![Material (3).png](images/Material-3.png)
 
 ## Now
 
@@ -146,7 +142,7 @@ A grouping concept with the right terminology was enough.
 
 And that we did.
 
-![Gantt Chart.png](images/Gantt-Chart.png)
+![Gantt Chart.png](images/Gantt-Chart-1.png)
 
 We first put a layer on top of the flat campaigns table and named it 'Processes' and then we presented that layer as a Gantt chart.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio Artifact</title>
+<title>Portfolio</title>
 <meta name="claude:search" content="A portfolio home page shown as a raw Markdown file in a browser tab. The page reads portfolio.md and prints its source text in one monospace font, with the Markdown characters visible. Links stay as full Markdown text and are clickable. It resembles a plain .md or .txt file opened in a browser.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,16 +18,15 @@
     (m, t, u) => '<a href="' + u + '">' + t + '</a>');
   // Outline rules:
   // 1. The root heading (#) is never a toggle.
-  // 2. A heading of level 2 to 6 with lines under it is a node. The first ## node starts expanded.
-  //    All other ## nodes and all ### nodes start collapsed. Nodes of level 4 to 6 start expanded.
+  // 2. A heading of level 2 to 6 with lines under it is a node. All nodes start collapsed.
   //    A click on the heading line or the mark hides or shows the lines until the next heading of the same or a higher level.
   // 3. A "+" or "-" at the end of a heading in the Markdown is ignored.
-  // 4. The preview shows the mark ("-" = open, "+" = closed) to the left of the #, outside the text column.
+  // 4. The preview shows the mark ("[-]" = open, "[+]" = closed) to the left of the #, outside the text column.
   // 5. Each heading has an anchor: its text in lowercase, without punctuation, with hyphens for spaces
   //    ("## On Portfolios" -> #on-portfolios). A repeated slug gets -1, -2 and so on.
   //    A click on a link to an anchor opens the node of the heading and the nodes around it, closes all other nodes
   //    and scrolls to the heading.
-  const used = {};
+  const used = {}, sizes = {};
   const slug = s => {
     let b = s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').toLowerCase().trim()
       .replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
@@ -49,9 +48,14 @@
         const L = lines[i];
         // 6. A line with only an image, ![alt](file), shows the image at its natural size, at most the text width.
         const im = L.match(/^!\[([^\]\n]*)\]\(([^\s)]+)\)\s*$/);
-        if (im) { html += '<img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '" style="display:block;max-width:100%;height:auto">'; continue; }
+        if (im) {
+          const wh = sizes[im[2]] ? ' width="' + sizes[im[2]][0] + '" height="' + sizes[im[2]][1] + '"' : '';
+          html += '<img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '"' + wh + ' style="display:block;max-width:100%;height:auto">';
+          continue;
+        }
         const h = L.match(head);
-        if (!h) { html += link(L) + '\n'; continue; }
+        // 8. A list item written with "-" shows with "*", so it looks different from the [-] section mark.
+        if (!h) { html += link(L.replace(/^(\s*)-(\s)/, '$1*$2')) + '\n'; continue; }
         const n = h[1].length;
         const id = slug(h[3]);
         const title = esc(h[3].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
@@ -60,10 +64,10 @@
         while (end < b && !(level(lines[end]) && level(lines[end]) <= n)) end++;
         end = trim(i, end);
         if (end > i + 1) {
-          const open = n === 2 ? firstH2 : n > 3;
+          const open = false;
           if (n === 2) firstH2 = false;
           html += '<span class="node" id="' + id + '" data-title="' + esc(h[1]) + ' ' + title + '">'
-            + '<span class="toggle mark" aria-hidden="true">' + (open ? '-' : '+') + '</span>'
+            + '<span class="toggle mark" aria-hidden="true">' + (open ? '[-] ' : '[+] ') + '</span>'
             + '<span class="toggle" role="button" tabindex="0" aria-expanded="' + open + '">' + h[1] + esc(h[2]) + link(h[3]) + '</span>'
             + slot + '\n'
             + '<span class="kids"' + (open ? '' : ' hidden') + '>' + render(i + 1, end) + '</span></span>';
@@ -81,7 +85,7 @@
     const box = node.querySelector(':scope > .kids');
     const open = box.hidden;
     box.hidden = !open;
-    node.querySelector(':scope > .mark').textContent = open ? '-' : '+';
+    node.querySelector(':scope > .mark').textContent = open ? '[-] ' : '[+] ';
     node.querySelector(':scope > [role=button]').setAttribute('aria-expanded', open);
   };
   const go = hash => {
@@ -156,10 +160,22 @@
   });
   // A click opens or closes a node and does not scroll, unless the heading is off the screen.
   // Then the heading scrolls into view, 24px below the top (scroll-margin-top in style.css).
+  // 9. Only one node of the same level is open in the same parent: opening a node closes its open siblings.
+  //    The clicked heading stays at the same place on the screen.
+  const nodeLevel = nd => (nd.dataset.title || '').split(' ')[0].length;
   const openAndScroll = el => {
+    const nd = el.closest('.node');
+    const before = nd.getBoundingClientRect().top;
+    if (nd.querySelector(':scope > .kids').hidden) {
+      [...nd.parentElement.children].forEach(sib => {
+        if (sib !== nd && sib.classList.contains('node') && nodeLevel(sib) === nodeLevel(nd)
+            && !sib.querySelector(':scope > .kids').hidden) flip(sib.querySelector(':scope > .mark'));
+      });
+    }
     flip(el);
-    const top = el.closest('.node').getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight) el.closest('.node').scrollIntoView({block: 'start'});
+    window.scrollBy(0, nd.getBoundingClientRect().top - before);
+    const top = nd.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight) nd.scrollIntoView({block: 'start'});
   };
   out.addEventListener('click', e => {
     if (e.target.closest('a.back')) { e.preventDefault(); back(); return; }
@@ -173,6 +189,22 @@
   });
   fetch('portfolio.md', {cache: 'no-store'})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => {
+      // 7. Read the size of each image before the page shows, so the text does not jump when an image loads.
+      //    The size is known when the start of the file arrives. Wait at most 3 seconds.
+      const srcs = [...t.matchAll(/^!\[[^\]\n]*\]\(([^\s)]+)\)\s*$/gm)].map(m => m[1]);
+      const probe = src => new Promise(done => {
+        const img = new Image(), t0 = Date.now();
+        img.src = src;
+        const tick = () => {
+          if (img.naturalWidth) { sizes[src] = [img.naturalWidth, img.naturalHeight]; done(); }
+          else if (img.complete || Date.now() - t0 > 3000) done();
+          else setTimeout(tick, 30);
+        };
+        tick();
+      });
+      return Promise.all(srcs.map(probe)).then(() => t);
+    })
     .then(t => { out.innerHTML = outline(t); if (location.hash) go(location.hash); })
     .catch(() => { out.textContent = 'portfolio.md could not load.'; });
 }
