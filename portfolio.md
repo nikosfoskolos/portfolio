@@ -4,7 +4,7 @@
 
 ## About
 
-UX/UI @ Q7L × PMC + CREATIVA / Tech-Savvy / Google UX & AI Certified. 15+ YoE
+UX/UI @ Q7L × PMC + CREATIVA / Tech-Savvy / Google UX & AI Certified. 15+ Years of Experience
 
 Studied Marketing, practiced Graphic Design & Branding, transitioned into Web & Product Design.
 
@@ -21,13 +21,41 @@ Contributed to projects for:
 
 This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
+## Work (Press here if you came just for the visuals)
+
+A sample of my work over the years. Not only product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
+
+![Dashboard.png](images/Dashboard.png)
+
+![Heatmap.png](images/Heatmap.png)
+
+![Gantt Chart.png](images/Gantt-Chart.png)
+
+![Certification Detail.png](images/Certification-Detail.png)
+
+![Brochure (1).png](images/Brochure-1.png)
+
+![Logo.png](images/Logo.png)
+
+![Website.png](images/Website.png)
+
+![Website (1).png](images/Website-1.png)
+
+![Logo (1).png](images/Logo-1.png)
+
+![Branding.png](images/Branding.png)
+
+![Branding (1).png](images/Branding-1.png)
+
+![Logo (2).png](images/Logo-2.png)
+
 ## Now
 
 I try to come up with the right questions regarding design with/for AI by getting my hands dirty. This version of my portfolio is no exception.
 
-- [On Portfolio Maintenance](#on-portfolio-maintenance) #Soon
-- [On Prototyping with AI](#on-prototyping-with-ai) #Soon
-- [Questions](...) #Soon
+- On Portfolio Maintenance #Soon
+- On Prototyping with AI #Soon
+- Questions #Soon
 
 ## Resume
 
@@ -88,7 +116,7 @@ BSc Marketing & Advertising @ Technological Educational Institute of Thessalonik
 
 ### On Perception - When it's not a functionality issue #Case-Study
 
-![Campaigns Table.png](images/Campaigns-Table.png)
+![Table.png](images/Table.png)
 
 The campaign module.
 
