@@ -19,10 +19,10 @@
   // Outline rules:
   // 1. The root heading (#) is never a toggle.
   // 2. A heading of level 2 to 6 with lines under it is a node. The first ## node starts expanded.
-  //    All other ## nodes start collapsed. Nodes of level 3 to 6 start expanded.
-  //    A click on the # or the mark hides or shows the lines until the next heading of the same or a higher level.
+  //    All other ## nodes and all ### nodes start collapsed. Nodes of level 4 to 6 start expanded.
+  //    A click on the heading line or the mark hides or shows the lines until the next heading of the same or a higher level.
   // 3. A "+" or "-" at the end of a heading in the Markdown is ignored.
-  // 4. The preview shows the mark ("-" or "+") to the left of the #, outside the text column.
+  // 4. The preview shows the mark ("-" = open, "+" = closed) to the left of the #, outside the text column.
   // 5. Each heading has an anchor: its text in lowercase, without punctuation, with hyphens for spaces
   //    ("## On Portfolios" -> #on-portfolios). A repeated slug gets -1, -2 and so on.
   //    A click on a link to an anchor opens the node of the heading and the nodes around it, closes all other nodes
@@ -47,6 +47,9 @@
       let html = '';
       for (let i = a; i < b; i++) {
         const L = lines[i];
+        // 6. A line with only an image, ![alt](file), shows the image at its natural size, at most the text width.
+        const im = L.match(/^!\[([^\]\n]*)\]\(([^\s)]+)\)\s*$/);
+        if (im) { html += '<img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '" style="display:block;max-width:100%;height:auto">'; continue; }
         const h = L.match(head);
         if (!h) { html += link(L) + '\n'; continue; }
         const n = h[1].length;
@@ -57,12 +60,12 @@
         while (end < b && !(level(lines[end]) && level(lines[end]) <= n)) end++;
         end = trim(i, end);
         if (end > i + 1) {
-          const open = n > 2 || firstH2;
+          const open = n === 2 ? firstH2 : n > 3;
           if (n === 2) firstH2 = false;
           html += '<span class="node" id="' + id + '" data-title="' + esc(h[1]) + ' ' + title + '">'
             + '<span class="toggle mark" aria-hidden="true">' + (open ? '-' : '+') + '</span>'
-            + '<span class="toggle" role="button" tabindex="0" aria-expanded="' + open + '">' + h[1] + '</span>'
-            + esc(h[2]) + link(h[3]) + slot + '\n'
+            + '<span class="toggle" role="button" tabindex="0" aria-expanded="' + open + '">' + h[1] + esc(h[2]) + link(h[3]) + '</span>'
+            + slot + '\n'
             + '<span class="kids"' + (open ? '' : ' hidden') + '>' + render(i + 1, end) + '</span></span>';
           i = end - 1;
         } else {
@@ -151,15 +154,22 @@
       if (t) { stack.push(view); showBack(t, st.from); }
     }
   });
+  // A click opens or closes a node and does not scroll, unless the heading is off the screen.
+  // Then the heading scrolls into view, 24px below the top (scroll-margin-top in style.css).
+  const openAndScroll = el => {
+    flip(el);
+    const top = el.closest('.node').getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight) el.closest('.node').scrollIntoView({block: 'start'});
+  };
   out.addEventListener('click', e => {
     if (e.target.closest('a.back')) { e.preventDefault(); back(); return; }
     const a = e.target.closest('a[href^="#"]');
     if (a) { if (jump(a.getAttribute('href'), a)) e.preventDefault(); return; }
-    const el = e.target.closest('.toggle'); if (el) flip(el);
+    const el = e.target.closest('.toggle'); if (el) openAndScroll(el);
   });
   out.addEventListener('keydown', e => {
     const el = e.target.closest('.toggle');
-    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(el); }
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openAndScroll(el); }
   });
   fetch('portfolio.md', {cache: 'no-store'})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
