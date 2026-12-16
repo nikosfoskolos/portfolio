@@ -6,13 +6,13 @@
 
 Senior Product Designer • Lead UX/UI Designer • B2B SaaS • Design Systems
 
-15+ years of experience, from graphic and web design to product design. For the last 10 years, designed complex B2B SaaS and enterprise platforms end to end.
+I have 15+ years of experience, from graphic and web design to product design. The last 10 years went into complex B2B SaaS and enterprise platforms, designed end to end.
 
-- **Makes complex systems clear:** turns heavy workflows, user roles, large datasets and enterprise customization into clear, usable interfaces.
-- **Owns products from 0 to 1:** sole designer, founding designer and design lead in startups, scale-ups and agencies, with ownership of all design work.
-- **Builds design systems:** built and scaled design systems in two companies, for a consistent UI and faster releases.
-- **Aligns stakeholders and developers:** turns business needs into designs that developers can build, with handoffs that have no surprises.
-- **Connects business and craft:** a marketing and branding background ties features to business goals, with strong visual design.
+- **I make** **complex systems clear:** heavy workflows, user roles, large datasets and enterprise customization become clear, usable interfaces.
+- **I own** **products from 0 to 1:** sole designer, founding designer and design lead in startups, scale-ups and agencies.
+- **I build** **design systems:** two so far, built and scaled for a consistent UI and faster releases.
+- **I align** **stakeholders and developers:** business needs become designs that developers can build, with handoffs that have no surprises.
+- **I connect** **business and craft:** my marketing and branding background ties features to business goals, with strong visual design.
 
 This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
@@ -20,25 +20,25 @@ This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
 A small sample of my work over the years. Not just product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
 
-![Certification Detail.png](images/Certification-Detail.png?v=34818bee)
+![Certification Detail.png](images/Certification-Detail.png?v=34818bee "2560x1440")
 
-![Website.png](images/Website.png?v=30eba089)
+![Website.png](images/Website.png?v=30eba089 "2560x1440")
 
-![Material.png](images/Material.png?v=bdeef714)
+![Material.png](images/Material.png?v=bdeef714 "2560x1440")
 
-![Website (1).png](images/Website-1.png?v=521258ad)
+![Website (1).png](images/Website-1.png?v=521258ad "2560x1440")
 
-![Gantt Chart.png](images/Gantt-Chart.png?v=e3e709cf)
+![Gantt Chart.png](images/Gantt-Chart.png?v=e3e709cf "2560x1440")
 
-![Branding (2).png](images/Branding-2.png?v=ca2f299d)
+![Branding (2).png](images/Branding-2.png?v=ca2f299d "1280x720")
 
-![Bar Chart.png](images/Bar-Chart.png?v=b9e8c5eb)
+![Bar Chart.png](images/Bar-Chart.png?v=b9e8c5eb "2560x1440")
 
-![Book.png](images/Book.png?v=3c02fb10)
+![Book.png](images/Book.png?v=3c02fb10 "2560x1440")
 
-![Commerce.png](images/Commerce.png?v=84ed49c2)
+![Commerce.png](images/Commerce.png?v=84ed49c2 "2560x1440")
 
-![Material (3).png](images/Material-3.png?v=22c9eb23)
+![Material (3).png](images/Material-3.png?v=22c9eb23 "1280x720")
 
 ## Now
 
@@ -128,7 +128,7 @@ I try to come up with the right questions regarding design with/for AI by gettin
 
 ### On Perception - When it's not a functionality issue #Case-Study
 
-![Table.png](images/Table.png?v=7b6575a0)
+![Table.png](images/Table.png?v=7b6575a0 "2560x1440")
 
 The campaign module.
 
@@ -158,7 +158,7 @@ A grouping concept with the right terminology was enough.
 
 And that we did.
 
-![Gantt Chart.png](images/Gantt-Chart-1.png?v=7831aeed)
+![Gantt Chart.png](images/Gantt-Chart-1.png?v=7831aeed "2560x1440")
 
 We first put a layer on top of the flat campaigns table and named it 'Processes' and then we presented that layer as a Gantt chart.
 

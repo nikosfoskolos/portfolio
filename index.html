@@ -27,7 +27,7 @@
   //    ("## On Portfolios" -> #on-portfolios). A repeated slug gets -1, -2 and so on.
   //    A click on a link to an anchor opens the node of the heading and the nodes around it, closes all other nodes
   //    and scrolls to the heading.
-  const used = {}, sizes = {};
+  const used = {};
   const slug = s => {
     let b = s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').toLowerCase().trim()
       .replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
@@ -48,9 +48,10 @@
       for (let i = a; i < b; i++) {
         const L = lines[i];
         // 6. A line with only an image, ![alt](file), shows the image at its natural size, at most the text width.
-        const im = L.match(/^!\[([^\]\n]*)\]\(([^\s)]+)\)\s*$/);
+        // The size comes from the image title, which /sync writes: ![alt](file "WIDTHxHEIGHT").
+        const im = L.match(/^!\[([^\]\n]*)\]\(([^\s)]+)(?:\s+"(\d+)x(\d+)")?\)\s*$/);
         if (im) {
-          const wh = sizes[im[2]] ? ' width="' + sizes[im[2]][0] + '" height="' + sizes[im[2]][1] + '"' : '';
+          const wh = im[3] ? ' width="' + im[3] + '" height="' + im[4] + '"' : '';
           html += '<img src="' + esc(im[2]) + '" alt="' + esc(im[1]) + '"' + wh + ' style="display:block;max-width:100%;height:auto">';
           continue;
         }
@@ -190,22 +191,6 @@
   });
   fetch('portfolio.md', {cache: 'no-store'})
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(t => {
-      // 7. Read the size of each image before the page shows, so the text does not jump when an image loads.
-      //    The size is known when the start of the file arrives. Wait at most 3 seconds.
-      const srcs = [...t.matchAll(/^!\[[^\]\n]*\]\(([^\s)]+)\)\s*$/gm)].map(m => m[1]);
-      const probe = src => new Promise(done => {
-        const img = new Image(), t0 = Date.now();
-        img.src = src;
-        const tick = () => {
-          if (img.naturalWidth) { sizes[src] = [img.naturalWidth, img.naturalHeight]; done(); }
-          else if (img.complete || Date.now() - t0 > 3000) done();
-          else setTimeout(tick, 30);
-        };
-        tick();
-      });
-      return Promise.all(srcs.map(probe)).then(() => t);
-    })
     .then(t => { out.innerHTML = outline(t); if (location.hash) go(location.hash); })
     .catch(() => { out.textContent = 'portfolio.md could not load.'; });
 }
