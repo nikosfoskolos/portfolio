@@ -14,7 +14,8 @@
   const out = document.getElementById('md');
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Show a link as its text only, underlined, without the [ ] and the ( ).
-  const link = s => esc(s).replace(/\[([^\]\n]*)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|[^\s):]+)\)/g,
+  // Show **text** in bold, without the asterisks.
+  const link = s => esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]\n]*)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|[^\s):]+)\)/g,
     (m, t, u) => '<a href="' + u + '">' + t + '</a>');
   // Outline rules:
   // 1. The root heading (#) is never a toggle.

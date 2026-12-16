@@ -2,26 +2,21 @@
 
 > Information Architecture is my thing.
 
-## About
+## Summary
 
-UX/UI @ Q7L × PMC + CREATIVA / Tech-Savvy / Google UX & AI Certified. 15+ Years of Experience
+Senior Product Designer • Lead UX/UI Designer • B2B SaaS • Design Systems
 
-Studied Marketing, practiced Graphic Design & Branding, transitioned into Web & Product Design.
+15+ years of experience, from graphic and web design to product design. For the last 10 years, designed complex B2B SaaS and enterprise platforms end to end.
 
-Designing enterprise-level software for the past decade. HRIS / Facility Access / Fleet Management.
-
-Contributed to projects for:
-
-- Vodafone
-- Olympic Brewery
-- Viohalco
-- Anecdote International
-- Q7Leader
-- People Model Canvas
+- **Makes complex systems clear:** turns heavy workflows, user roles, large datasets and enterprise customization into clear, usable interfaces.
+- **Owns products from 0 to 1:** sole designer, founding designer and design lead in startups, scale-ups and agencies, with ownership of all design work.
+- **Builds design systems:** built and scaled design systems in two companies, for a consistent UI and faster releases.
+- **Aligns stakeholders and developers:** turns business needs into designs that developers can build, with handoffs that have no surprises.
+- **Connects business and craft:** a marketing and branding background ties features to business goals, with strong visual design.
 
 This is my email: [contact@nikosfoskolos.com](mailto:contact@nikosfoskolos.com)
 
-## Work *Press here if you came just for the visuals.*
+## Work
 
 A small sample of my work over the years. Not just product design. Branding, print, editorial and anything else that needed a designer. For detailed case studies, jump to [notes](#notes).
 
@@ -55,54 +50,75 @@ I try to come up with the right questions regarding design with/for AI by gettin
 
 ## Resume
 
-### Experience
+### Skills
 
-Product Designer @ Q7Leader
-Sole Designer, Complex B2B HR SaaS
-2022 - Present (\~5 Years)
-
-Fractional Product Designer @ Creativa Group
-On-Demand Design Support, UX Audits
-2017 - Present (\~10 Years)
-
-Product Designer @ Horizon365
-Enterprise HRIS, Facility Access, Fleet & Mobility Systems
-2018 - 2021 (3 Years)
-
-Digital Designer @ Sheepfish 
-Marketing Apps & Sites, Led Photoshop to Sketch Migration
-2017 - 2018 (1 Year)
-
-Freelance Designer @ OUGK
-Graphic, Editorial, Web Design. End-to-End Execution
-2012 - 2017 (5 Years)
-
-Digital Designer & Webmaster @ Tiniaki 
-News Portal Design & Technical Infrastructure
-2010 - 2015 (5 Years)
-
-Design Intern @ Advanced Advertising
-Digital and Print Assets
-2010 (1 Year)
+- **Core:** Product Design, User Experience Design (UX), User Interface Design (UI), Interaction Design, Visual Design, Design Systems, Data Visualization, UX Audits, Enterprise UX, Dashboard Design, AI-Assisted Design
+- **UX Methods:** Heuristic Evaluation, Journey Mapping, User-centered Design
+- **Structure and Prototyping:** Information Architecture, User Flows, Wireframing, Prototyping, Web Accessibility, Responsive Web Design, Developer Handoff
+- **Lead and Product:** Design Thinking, Design Leadership, Product Strategy, Stakeholder Management, Cross-functional Collaboration, Agile Methodologies
+- **Tools:** Figma, FigJam, Claude
 
 ### Certifications
 
-UX Design Professional Certificate @ Google
-2026
+- **UX Design Professional Certificate** / Google / 2026 – In Progress
+- **AI Professional Certificate** / Google / 2026
+- **OKR Certification: Leadership and Goal Setting** / MWM / 2023
+- **Web Communication Using Dreamweaver** / Adobe / 2008
 
-AI Professional Certificate @ Google
-2026
+### Education & Languages
 
-OKR Certification: Leadership and Goal Setting @ Measure What Matters
-2023
+- **BSc Marketing & Advertising** / TEI of Thessaloniki / 2005 – 2009
+- **Greek** / Native
+- **English** / Professional Working Proficiency
 
-Web Communication using Dreamweaver @ Adobe
-2008
+### Experience
 
-### Education
+**Product Designer (Sole Designer)** / Q7LEADER / 2022 – Present
 
-BSc Marketing & Advertising @ Technological Educational Institute of Thessaloniki
-2005 - 2009
+- Design a B2B HR SaaS platform for performance and talent management, end to end.
+- Structure HR activities, user roles and sensitive data into one clear web app.
+- Turned an old visual style into a design system, so the team ships features faster.
+- Work with product managers and developers, from discovery to handoff.
+- Build working AI prototypes to test ideas faster and make handoffs clearer.
+
+**Fractional Product Designer** / Creativa Group / 2017 – Present
+
+- Join client projects on demand as the product designer.
+- Set the art direction and UI structure for new client projects.
+- Audit apps in development and give the team clear UX fixes.
+- Sketch quick user flows to explain complex logic and get teams moving.
+
+**Product Designer (Sole Designer, Founding Designer)** / Horizon365 / 2018 – 2021
+
+- Led the design as a startup pivoted from a survey tool to an enterprise HRIS.
+- Balanced user needs with technical limitations, so designs were ready to build.
+- Built the full UX/UI from zero, with deep customization for enterprise clients.
+- Created dashboards and data visualizations that make large datasets easy to read.
+- Designed facility access, fleet and mobility management systems.
+
+**Digital Designer** / Sheepfish / 2017 – 2018
+
+- Led digital design at a fast-paced advertising agency.
+- Designed tablet apps, landing pages and marketing websites on tight deadlines.
+- Kept a clear UX process from brief to prototype, even at high speed.
+- Proposed and led the move from Photoshop to Sketch for UI work.
+
+**Freelance Designer** / OUGK / 2012 – 2017
+
+- Handled brand identity, web design and packaging, from brief to final files.
+- Designed the editorial system for the monthly supplement of a newspaper.
+- Created campaign visuals and branding for a winning mayoral candidate.
+
+**Digital Designer and Webmaster** / Tiniaki / 2010 – 2015
+
+- Ran the news portal through CMS migrations and paywall integrations.
+- Designed the editorial layout, automated newsletters and art direction for daily news.
+- Produced all visual assets: social media, marketing materials and digital ads.
+
+**Design Intern** / Advanced Advertising / 2010 – 2011
+
+- Moved from a marketing internship to the creative team.
+- Designed web banners and visual assets for a high-volume advertising agency.
 
 ## Notes
 
@@ -158,6 +174,6 @@ The status of their 2027 annual cycle was a click away.
 
 Role: Product Designer
 
-Team: 1 Product Owner, 2 Customer Success, 1 Developer
+Team: 1 Product Owner, 2 Customer Success Manager, 1 Developer
 
 Tools: Figjam, Figma, Claude
